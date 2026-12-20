@@ -244,7 +244,7 @@ To test coexistence with another installed mod, toggle it through
 Published; the real mod ID in
 `unity/AutoRailBridges/Editor/AutoRailBridges_modio.asset` is `6295455`.
 `../utils/upload.sh` uses the shared
-`CoreKeeperModUtils.CLIPublishHelper.Publish` Editor class the same way as every
+`CoreKeeperModUtils.CLIPublishHelper.PublishVerified` Editor class the same way as every
 sibling mod: the version comes from the topmost `## [x.y.z]` entry of
 `CHANGELOG.md`. `CK_MODIO_TYPE` is `Quality of Life|World`. The profile logo
 is `unity/AutoRailBridges/Editor/logo.png` — a 1024×1024 transparent PNG made
