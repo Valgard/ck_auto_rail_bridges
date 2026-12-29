@@ -18,8 +18,9 @@ namespace AutoRailBridges
     /// prefix there is silently dead. Measured 2026-08-09: with PlacementPlus active, a prefix on
     /// PlaceItem fired zero times while rails were being placed.
     ///
-    /// EntityUtility.AddTile, however, is unavoidable. Queuing a tile means writing into the
-    /// TileUpdateBuffer, and that is the one utility that does it — PlacementPlus calls it too
+    /// EntityUtility.AddTile, however, is unavoidable. Placing a tile from the hand means
+    /// writing into the TileUpdateBuffer, and that is the utility the equipment slots do it with
+    /// (world generation and others write the buffer directly) — PlacementPlus calls it too
     /// (ObjectPlacementLogic.cs:276 and :555). A mod can replace the decision of *whether and
     /// where* to place without replacing the act of placing. So AddTile is where this mod does its
     /// work, and UpdateEquipment — whose prefixes all run in both worlds, ours and PlacementPlus's,

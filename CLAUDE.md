@@ -99,8 +99,9 @@ Measured 2026-08-09: with PlacementPlus active, a prefix on `PlaceItem` fired
 zero times while rails were being placed, and rails landed over pits with no
 bridge under them.
 
-`EntityUtility.AddTile` is unavoidable by comparison. Queuing a tile means
-writing into the `TileUpdateBuffer`, and that is the one utility that does it —
+`EntityUtility.AddTile` is unavoidable by comparison. Placing a tile from the hand
+means writing into the `TileUpdateBuffer`, and that is the utility the equipment
+slots do it with (world generation and other systems write the buffer directly) —
 PlacementPlus calls it too (`ObjectPlacementLogic.cs:276` and `:555`). A mod can
 replace the decision of *whether and where* to place without replacing the act of
 placing, short of reimplementing CK's tilemap layer.
